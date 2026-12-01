@@ -234,7 +234,7 @@ export const MapLibre3DView: React.FC = () => {
   return (
     <div className="relative w-full h-full">
       <div ref={mapContainerRef} className="w-full h-full" />
-      <div className="pointer-events-none absolute bottom-3 left-3 rounded bg-slate-950/85 border border-cyan-500/30 px-2.5 py-1 text-[11px] text-cyan-200">
+      <div className="pointer-events-none absolute bottom-3 left-3 rounded bg-neutral-950/85 border border-white/30 px-2.5 py-1 text-[11px] text-neutral-100">
         MapLibre GL 3D GIS Mode (Offline Vector Extrusions & GeoJSON Overlay)
       </div>
     </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'isro-dmsp-edge-v1';
+const CACHE_NAME = 'astroaid-edge-v2';
 const CORE_ASSETS = ['/', '/index.html'];
 
 self.addEventListener('install', (event) => {

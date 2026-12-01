@@ -588,18 +588,18 @@ export const Viewport3D: React.FC = () => {
       role="application"
       aria-label="Interactive 3D Disaster Terrain, Flood Simulation, UAV Trajectory and Georeferenced Detections Viewport. Use mouse or touch to orbit and zoom, or WASD/Arrow keys to pan and Q/E for elevation."
       tabIndex={0}
-      className="relative w-full h-full overflow-hidden bg-[#060c18] focus:outline-none focus:ring-2 focus:ring-cyan-400"
+      className="relative w-full h-full overflow-hidden bg-[#060c18] focus:outline-none focus:ring-2 focus:ring-white"
     >
       {tooltip && (
         <div
-          className="pointer-events-none absolute z-20 rounded-md bg-slate-950/95 border border-cyan-500/40 px-2.5 py-1.5 text-xs shadow-xl"
+          className="pointer-events-none absolute z-20 rounded-md bg-neutral-950/95 border border-white/40 px-2.5 py-1.5 text-xs shadow-xl"
           style={{ left: tooltip.x, top: tooltip.y }}
         >
-          <div className="font-semibold text-cyan-200">{tooltip.title}</div>
-          <div className="text-[11px] text-slate-300">{tooltip.subtitle}</div>
+          <div className="font-semibold text-neutral-100">{tooltip.title}</div>
+          <div className="text-[11px] text-neutral-300">{tooltip.subtitle}</div>
         </div>
       )}
-      <div className="pointer-events-none absolute bottom-3 left-3 rounded bg-slate-950/80 border border-slate-700/60 px-2.5 py-1 text-[11px] text-slate-300">
+      <div className="pointer-events-none absolute bottom-3 left-3 rounded bg-neutral-950/80 border border-neutral-700/60 px-2.5 py-1 text-[11px] text-neutral-300">
         {profile === 'mobile_drs'
           ? 'Touch: 1-finger rotate • 2-finger pinch/pan (DRS Auto-Scaling)'
           : 'Mouse: Drag rotate • Scroll zoom • Keys: WASD/Arrows pan, Q/E elevation'}

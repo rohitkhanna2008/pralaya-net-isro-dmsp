@@ -1,4 +1,4 @@
-# PRALAYA-NET: ISRO DMSP Agentic AI Disaster Assessment & Response System
+# AstroAid: ISRO DMSP Agentic AI Disaster Assessment & Response System
 
 Production-grade **Agentic AI-Powered Disaster Assessment & Response System** aligned with **ISRO's Disaster Management Support Programme (DMSP)** and Earth Observation missions (**EOS-04 / RISAT-1A SAR**, **Cartosat-3 Optical**, and **HySIS Hyperspectral**).
 
