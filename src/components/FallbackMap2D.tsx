@@ -276,7 +276,7 @@ export const FallbackMap2D: React.FC = () => {
         if (e.key === '+' || e.key === '=') setZoom((z) => Math.min(3.5, z + 0.2));
         if (e.key === '-') setZoom((z) => Math.max(0.5, z - 0.2));
       }}
-      className="relative w-full h-full select-none overflow-hidden bg-[#07101f] focus:outline-none focus:ring-2 focus:ring-amber-400"
+      className="relative w-full h-full select-none overflow-hidden bg-[#07101f] focus:outline-none focus:ring-2 focus:ring-white"
       onPointerDown={(e) => {
         dragRef.current = { active: true, x: e.clientX, y: e.clientY };
       }}
@@ -300,9 +300,9 @@ export const FallbackMap2D: React.FC = () => {
       <div
         role="status"
         aria-live="polite"
-        className="absolute top-3 left-3 flex items-center gap-2 rounded-lg bg-amber-950/95 border border-amber-500/50 px-3 py-1.5 text-xs text-amber-100 shadow-lg"
+        className="absolute top-3 left-3 flex items-center gap-2 rounded-lg bg-neutral-900/95 border border-white/50 px-3 py-1.5 text-xs text-white shadow-lg"
       >
-        <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
+        <AlertTriangle className="w-4 h-4 text-neutral-200 shrink-0" aria-hidden="true" />
         <span>
           {webglContextLost
             ? 'WebGL Context Lost — 2D Canvas Vector Fallback Active (State Preserved)'
@@ -314,7 +314,7 @@ export const FallbackMap2D: React.FC = () => {
             e.stopPropagation();
             triggerWebglFallback(false);
           }}
-          className="ml-2 inline-flex items-center gap-1 rounded bg-amber-500/25 hover:bg-amber-500/35 px-2 py-0.5 text-[11px] font-medium text-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-300"
+          className="ml-2 inline-flex items-center gap-1 rounded bg-white/25 hover:bg-white/35 px-2 py-0.5 text-[11px] font-medium text-white focus:outline-none focus:ring-2 focus:ring-neutral-200"
         >
           <RotateCcw className="w-3 h-3" aria-hidden="true" /> Restore 3D
         </button>
