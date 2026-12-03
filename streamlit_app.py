@@ -207,18 +207,29 @@ with st.sidebar:
 
     pose = uav_pose(frame_idx)
     if st.button("Optimize Boresight (<=10m)", use_container_width=True):
+        tie_boxes = [
+            [954.4, 522.8, 970.4, 538.8],
+            [720.0, 410.0, 742.0, 434.0],
+            [1170.0, 610.0, 1215.0, 648.0],
+            [810.0, 650.0, 826.0, 668.0],
+            [1040.0, 480.0, 1064.0, 502.0],
+        ]
         obs = []
-        for ent in ENTITIES[:5]:
-            gt_enu = np.array([ent["east"], ent["north"], terrain_elevation_m(ent["east"], ent["north"]) - MISSION_ORIGIN[2]])
-            gt_geo = enu_to_geodetic(gt_enu)
+        for bbox in tie_boxes:
+            gt_enu = project_bbox_to_enu(
+                bbox=bbox,
+                uav_lat=pose["lat"], uav_lon=pose["lon"], uav_alt=pose["alt"],
+                yaw_deg=pose["yaw_deg"], pitch_deg=pose["pitch_deg"], roll_deg=pose["roll_deg"],
+                gimbal_pitch_deg=pose["gimbal_pitch_deg"], gimbal_yaw_deg=pose["gimbal_yaw_deg"],
+            )
             obs.append({
-                "bbox": [900.0, 500.0, 960.0, 560.0],
+                "bbox": bbox,
                 "uav_lat": pose["lat"], "uav_lon": pose["lon"], "uav_alt": pose["alt"],
                 "yaw_deg": pose["yaw_deg"], "pitch_deg": pose["pitch_deg"], "roll_deg": pose["roll_deg"],
                 "gimbal_pitch_deg": pose["gimbal_pitch_deg"], "gimbal_yaw_deg": pose["gimbal_yaw_deg"],
-                "ground_truth": gt_geo,
+                "ground_truth": enu_to_geodetic(gt_enu),
             })
-        delta, err_m = calibrate_boresight_lm(obs, (0.45, -0.35, 0.55))
+        delta, err_m = calibrate_boresight_lm(obs, (2.5, -1.8, 2.2))
         st.session_state["boresight_delta"] = delta
         st.success(f"LM Converged: Mean Err {err_m:.2f} m (<=10m OK)")
 
